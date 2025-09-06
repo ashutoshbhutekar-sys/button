@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSB Practice Modules</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .main-container {
+            background: linear-gradient(-45deg, #6b73ff, #ec4899, #f59e0b, #10b981);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .clickable-card { cursor: pointer; }
+        .timer-circle { transition: stroke-dashoffset 1s linear; }
+    </style>
+</head>
+<body class="antialiased text-white">
+
+    <!-- Screen 1: Module Selection -->
+    <!-- Optimized for all screens: uses a narrow max-width for a focused, modal-like feel. -->
+    <div id="module-selection-screen" class="main-container min-h-screen w-full flex items-center justify-center p-4 sm:p-6 md:p-8">
+        <div class="w-full max-w-md text-center">
+            <div class="glass-card rounded-[2.5rem] p-8 sm:p-10 shadow-2xl relative">
+                <div class="space-y-4">
+                    <div id="wat-btn" class="clickable-card glass-card rounded-2xl p-4 w-full shadow-lg flex items-center space-x-4 transform hover:scale-105 hover:shadow-xl transition-all duration-300 text-left">
+                        <div class="bg-blue-400/80 w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                        </div>
+                        <div><h2 class="text-xl font-bold">WAT</h2><p class="font-light text-white/70 text-sm">Word Association</p></div>
+                    </div>
+                    <div id="srt-btn" class="clickable-card glass-card rounded-2xl p-4 w-full shadow-lg flex items-center space-x-4 transform hover:scale-105 hover:shadow-xl transition-all duration-300 text-left">
+                        <div class="bg-purple-400/80 w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                        </div>
+                        <div><h2 class="text-xl font-bold">SRT</h2><p class="font-light text-white/70 text-sm">Situation Reaction</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Level Selection -->
+    <!-- The 'hidden' class hides this screen by default. JS will show it. -->
+    <!-- Optimized with a 1-column grid on mobile and a 2-column grid on desktop (md:grid-cols-2). -->
+    <div id="level-selection-screen" class="main-container min-h-screen w-full flex items-center justify-center p-4 sm:p-6 md:p-8 hidden">
+         <div class="w-full max-w-xl text-center">
+            <div class="glass-card rounded-[2.5rem] p-8 sm:p-10 shadow-2xl relative">
+                <button id="back-btn" class="absolute top-4 left-4 text-white/50 hover:text-white transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <h1 id="level-selection-title" class="text-3xl md:text-4xl font-extrabold shadow-sm mb-8">Select Level</h1>
+                <div id="levels-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Screen 3: Test Screen -->
+    <!-- Optimized for focus: single column layout on all devices with responsive padding and font sizes. -->
+    <div id="test-screen" class="main-container min-h-screen w-full flex items-center justify-center p-4 sm:p-6 md:p-8 hidden">
+        <div class="w-full max-w-2xl">
+             <div class="glass-card rounded-[2.5rem] p-8 sm:p-10 shadow-2xl text-center">
+                <div class="flex justify-between items-center mb-6">
+                    <span id="question-type" class="text-sm font-bold uppercase tracking-wider px-3 py-1 bg-white/20 rounded-full"></span>
+                    <div id="question-counter" class="text-lg font-semibold"></div>
+                    <button id="end-test-btn" class="text-sm font-bold uppercase tracking-wider px-3 py-1 bg-red-500/50 hover:bg-red-500/80 rounded-full transition">End Test</button>
+                </div>
+                <div class="relative w-32 h-32 mx-auto mb-6">
+                    <svg class="w-full h-full" viewBox="0 0 100 100"><circle class="text-white/20" stroke-width="7" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50" /><circle id="timer-progress" class="text-white timer-circle" stroke-width="7" stroke-linecap="round" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50" style="stroke-dasharray: 283; stroke-dashoffset: 283; transform: rotate(-90deg); transform-origin: 50% 50%;" /></svg>
+                    <div id="timer-text" class="absolute top-0 left-0 w-full h-full flex items-center justify-center text-4xl font-bold"></div>
+                </div>
+                <div id="question-display" class="bg-white/10 p-6 rounded-2xl min-h-[120px] flex items-center justify-center mb-6">
+                    <p id="question-text" class="text-xl md:text-2xl font-semibold"></p>
+                </div>
+                <textarea id="answer-input" class="w-full bg-white/10 rounded-2xl p-4 text-white placeholder-white/50 border-2 border-transparent focus:border-white/50 focus:outline-none transition" rows="3" placeholder="Type your response here..."></textarea>
+                <button id="next-btn" class="w-full mt-6 bg-white text-blue-600 font-bold text-lg py-3 rounded-2xl hover:bg-gray-200 transition">Next</button>
+             </div>
+        </div>
+    </div>
+
+    <!-- Screen 4: Results Screen -->
+    <!-- Optimized for readability: results are scrollable (max-h-96) to handle long lists of answers gracefully on any device. -->
+    <div id="results-screen" class="main-container min-h-screen w-full flex items-center justify-center p-4 sm:p-6 md:p-8 hidden">
+         <div class="w-full max-w-lg text-center">
+            <div class="glass-card rounded-[2.5rem] p-8 sm:p-10 shadow-2xl">
+                <h1 class="text-4xl font-extrabold shadow-sm mb-4">Test Complete!</h1>
+                <p class="text-lg text-white/80 mb-8">Well done. Consistent practice is key to success.</p>
+                <div id="answers-summary" class="text-left space-y-4 max-h-96 overflow-y-auto p-4 bg-black/10 rounded-xl mb-8"></div>
+                <button id="restart-btn" class="w-full bg-white text-blue-600 font-bold text-lg py-3 rounded-2xl hover:bg-gray-200 transition">Practice Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DOM = {
+            moduleScreen: document.getElementById('module-selection-screen'),
+            levelScreen: document.getElementById('level-selection-screen'),
+            testScreen: document.getElementById('test-screen'),
+            resultsScreen: document.getElementById('results-screen'),
+            watBtn: document.getElementById('wat-btn'),
+            srtBtn: document.getElementById('srt-btn'),
+            backBtn: document.getElementById('back-btn'),
+            levelSelectionTitle: document.getElementById('level-selection-title'),
+            levelsContainer: document.getElementById('levels-container'),
+            questionType: document.getElementById('question-type'),
+            questionCounter: document.getElementById('question-counter'),
+            endTestBtn: document.getElementById('end-test-btn'),
+            timerProgress: document.getElementById('timer-progress'),
+            timerText: document.getElementById('timer-text'),
+            questionText: document.getElementById('question-text'),
+            answerInput: document.getElementById('answer-input'),
+            nextBtn: document.getElementById('next-btn'),
+            answersSummary: document.getElementById('answers-summary'),
+            restartBtn: document.getElementById('restart-btn'),
+        };
+
+        const levelData = {
+            SRT: [
+                { level: 1, title: 'Beginner', q: 10, time: 90, goal: 'Learn to form complete, logical responses.' },
+                { level: 2, title: 'Intermediate', q: 15, time: 60, goal: 'Improve speed and clarity.' },
+                { level: 3, title: 'Advanced', q: 20, time: 45, goal: 'Replicate near test conditions.' },
+                { level: 4, title: 'Mastery', q: 30, time: 30, goal: 'Final simulation of actual SSB.' },
+            ],
+            WAT: [
+                { level: 1, title: 'Beginner', q: 10, time: 15, goal: 'Build confidence with basic words.' },
+                { level: 2, title: 'Intermediate', q: 15, time: 15, goal: 'Practice with a wider range of words.' },
+                { level: 3, title: 'Advanced', q: 20, time: 15, goal: 'Handle abstract and negative words.' },
+                { level: 4, title: 'Mastery', q: 30, time: 15, goal: 'Instant association under pressure.' },
+            ]
+        };
+        
+        // --- NEW DISTINCT QUESTIONS ---
+        const srt_lvl1 = ["You are on your way to an exam and see an old man trip and fall. What do you do?", "Your friend asks to copy your homework. What is your response?", "You are in a library and people next to you are talking loudly.", "You find a wallet on a park bench.", "You have been given too much change by a shopkeeper.", "Your younger sibling is struggling with their studies.", "While playing, you accidentally break a neighbor's window pane.", "You are the last one to leave a classroom and notice the lights and fans are on.", "You see a person trying to steal something from a shop.", "A new student has joined your class and seems lonely."];
+        const srt_lvl2 = ["You are the team captain and your best player is not following the game plan. What will you do?", "You are in charge of a group trek and one member sprains their ankle badly.", "You witness your close friend cheating in an important test.", "While traveling, you realize the train is heading in the wrong direction.", "Your parents are against your chosen career path.", "You are given a task at work that you believe is unethical.", "You are in a group project and one member is not contributing at all.", "You are driving and another car bumps into yours, causing a minor scratch.", "You notice a small fire starting in a public dustbin.", "A junior at work is constantly being criticized by a senior colleague.", "You have two important deadlines clashing on the same day.", "You are leading a college event and are running low on funds.", "You are in a crowded place and you see a child crying, separated from their parents.", "Your friend reveals a secret to you and makes you promise not to tell anyone, but it's something dangerous.", "You overhear your colleagues gossiping about your boss."];
+        const srt_lvl3 = ["You are leading a patrol in a sensitive area and lose radio contact with your base.", "During an outdoor camp, your team's food supplies are spoiled by rain.", "You are a lifeguard and see two people struggling in the water at the same time, far apart.", "Your superior gives you an order that contradicts a previous, more critical order.", "You are in a boat that capsizes in the middle of a lake. Not everyone can swim.", "You discover a serious security flaw in your company's online system.", "You are responsible for a team, and a false rumor is spreading among them, causing panic.", "While on duty, you apprehend someone for a minor offense, and they try to bribe you.", "You are in a hostile territory and have to guide your team back to safety with a broken compass.", "You are in charge of a relief mission in a flood-affected area with limited supplies.", "A vital piece of equipment for a mission fails just before it starts.", "You are representing your country in a negotiation and the other party becomes aggressive.", "You are in a survival situation and have to find a source of clean drinking water.", "You must defuse a conflict between two local groups in a village where you are posted.", "You suspect one of your own team members is leaking sensitive information.", "You have to cross a fast-flowing river with your team and there is no bridge.", "You are the first responder at a major road accident scene.", "You are on night watch and you spot suspicious activity near your camp's perimeter.", "You are tasked with a mission that has a very high probability of failure.", "Your team is exhausted and demoralized, but the mission must continue."];
+        const srt_lvl4 = ["You are commanding a platoon and you are ambushed and outnumbered by the enemy.", "You have captured an enemy soldier who might have critical intelligence but is refusing to talk.", "You have to make a decision that will save many lives but will involve sacrificing one of your own soldiers.", "Your helicopter crashes in a dense, unknown jungle behind enemy lines.", "You intercept a coded enemy message but do not have the key to decipher it.", "During a critical mission, you realize your map is outdated and the terrain has changed.", "You are in a hostage situation and you get a brief opportunity to neutralize the captor.", "You have to lead your men across a minefield to achieve a strategic objective.", "Your base is under attack and you are in charge of its defense with limited ammunition.", "You are on a peace-keeping mission and a mob of angry civilians is blocking your convoy.", "You find out that a senior officer, whom you respect, is involved in corruption.", "You have to jump from a burning aircraft into the sea.", "You are tasked to lead a commando raid on a terrorist hideout.", "A natural disaster strikes your area of operation, and you must shift from a combat to a humanitarian role instantly.", "You are in a submarine that has lost power and is stuck on the ocean floor.", "You have to convince a local tribe to cooperate with your army against insurgents.", "You are on a solo reconnaissance mission and your equipment is damaged.", "You discover that the enemy has laid a trap for another unit of your army, and you cannot contact them.", "You are asked to volunteer for a suicide mission that is critical for the nation's security.", "A fellow officer panics under fire, endangering the entire team.", "You have to disarm a bomb with very little time left.", "You are negotiating with a terrorist who has a list of demands.", "You are caught in a crossfire between two warring factions in a foreign country.", "Your water source in the desert is poisoned.", "You are framed for a crime you did not commit while on an overseas posting.", "You must take command after your commanding officer is neutralized in action.", "You are forced to land your fighter jet in enemy territory.", "You have to survive in extreme cold conditions after an avalanche.", "You witness an act of extreme bravery by a soldier that goes against standard operating procedure.", "You are face to face with an armed enemy soldier, and both of you are out of bullets."];
+        
+        const wat_lvl1 = ["Honesty", "Courage", "Friend", "Success", "Team", "Duty", "Happy", "Music", "Family", "Book"];
+        const wat_lvl2 = ["Effort", "Opinion", "Future", "Discipline", "Attack", "Peace", "Polite", "Trust", "System", "Choice", "Group", "Responsibility", "Serious", "Leader", "Defeat"];
+        const wat_lvl3 = ["Risk", "Lonely", "Impossible", "Crisis", "Failure", "Criticism", "Alone", "Decision", "Repeat", "Sacrifice", "Trust", "Weapon", "Alert", "Thief", "Sorry", "Quarrel", "Difficult", "Blood", "Fear", "Mistake"];
+        const wat_lvl4 = ["Betrayal", "Guilt", "Final", "Ego", "Incomplete", "Zeal", "Death", "Confront", "Mercy", "Power", "Revenge", "Coward", "Temptation", "Danger", "Nervous", "Refugee", "Hijack", "Terrorist", "Surrender", "War", "Accident", "Poison", "Shoot", "Riot", "Grief", "Panic", "Pain", "Insult", "Lie", "Reject"];
+
+        const questions = {
+            SRT: { 1: srt_lvl1, 2: srt_lvl2, 3: srt_lvl3, 4: srt_lvl4 },
+            WAT: { 1: wat_lvl1, 2: wat_lvl2, 3: wat_lvl3, 4: wat_lvl4 }
+        };
+
+        let state = {
+            currentModule: null,
+            currentLevel: null,
+            currentQuestions: [],
+            currentQuestionIndex: 0,
+            userAnswers: [],
+            timer: null,
+            timeLeft: 0,
+        };
+
+        const FULL_DASH_ARRAY = 283;
+
+        function switchScreen(screenToShow) {
+            [DOM.moduleScreen, DOM.levelScreen, DOM.testScreen, DOM.resultsScreen].forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            screenToShow.classList.remove('hidden');
+        }
+
+        function setupLevelScreen(module) {
+            state.currentModule = module;
+            DOM.levelSelectionTitle.textContent = `Select ${module} Level`;
+            DOM.levelsContainer.innerHTML = '';
+            levelData[module].forEach(level => {
+                const button = document.createElement('button');
+                button.className = 'level-btn glass-card rounded-xl p-4 text-left hover:bg-white/20 transition-all';
+                button.dataset.level = level.level;
+                button.innerHTML = `
+                    <h3 class="font-bold text-lg">${level.title} (Level ${level.level})</h3>
+                    <p class="text-sm text-white/80">${level.q} ${module}s @ ${level.time}s each</p>
+                    <p class="text-xs text-white/60 mt-1">🎯 ${level.goal}</p>
+                `;
+                button.addEventListener('click', () => startTest(module, level.level));
+                DOM.levelsContainer.appendChild(button);
+            });
+            switchScreen(DOM.levelScreen);
+        }
+
+        function startTest(module, level) {
+            state.currentLevel = level;
+            state.currentQuestions = questions[module][level].map(q => ({
+                text: q,
+                time: levelData[module].find(l => l.level === level).time
+            }));
+            state.currentQuestionIndex = 0;
+            state.userAnswers = [];
+            switchScreen(DOM.testScreen);
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            if (state.currentQuestionIndex >= state.currentQuestions.length) {
+                showResults();
+                return;
+            }
+            const question = state.currentQuestions[state.currentQuestionIndex];
+            DOM.questionType.textContent = state.currentModule;
+            DOM.questionCounter.textContent = `Question ${state.currentQuestionIndex + 1} / ${state.currentQuestions.length}`;
+            DOM.questionText.textContent = question.text;
+            DOM.answerInput.value = '';
+            DOM.answerInput.focus();
+            startTimer(question.time);
+        }
+        
+        function startTimer(duration) {
+            clearInterval(state.timer);
+            state.timeLeft = duration;
+            DOM.timerText.textContent = state.timeLeft;
+            setCircleDashoffset(1);
+            state.timer = setInterval(() => {
+                state.timeLeft--;
+                DOM.timerText.textContent = state.timeLeft;
+                setCircleDashoffset(state.timeLeft / duration);
+                if (state.timeLeft <= 0) {
+                    goToNextQuestion();
+                }
+            }, 1000);
+        }
+
+        function setCircleDashoffset(fraction) {
+            const offset = Math.max(0, Math.min(1, fraction)) * FULL_DASH_ARRAY;
+            DOM.timerProgress.style.strokeDashoffset = FULL_DASH_ARRAY - offset;
+        }
+
+        function goToNextQuestion() {
+            clearInterval(state.timer);
+            const answer = DOM.answerInput.value.trim();
+            state.userAnswers.push({ question: state.currentQuestions[state.currentQuestionIndex].text, answer: answer || "No answer" });
+            state.currentQuestionIndex++;
+            displayQuestion();
+        }
+
+        function showResults() {
+            switchScreen(DOM.resultsScreen);
+            DOM.answersSummary.innerHTML = '';
+            state.userAnswers.forEach((item, index) => {
+                const resultEl = document.createElement('div');
+                resultEl.innerHTML = `<p class="font-bold text-white/90">${index + 1}. ${item.question}</p><p class="text-white/70 pl-4">- ${item.answer}</p>`;
+                DOM.answersSummary.appendChild(resultEl);
+            });
+        }
+        
+        function endTest() {
+             clearInterval(state.timer);
+             showResults();
+        }
+
+        // Event Listeners
+        DOM.watBtn.addEventListener('click', () => setupLevelScreen('WAT'));
+        DOM.srtBtn.addEventListener('click', () => setupLevelScreen('SRT'));
+        DOM.backBtn.addEventListener('click', () => switchScreen(DOM.moduleScreen));
+        DOM.nextBtn.addEventListener('click', goToNextQuestion);
+        DOM.answerInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); goToNextQuestion(); }
+        });
+        DOM.endTestBtn.addEventListener('click', endTest);
+        DOM.restartBtn.addEventListener('click', () => switchScreen(DOM.moduleScreen));
+
+    </script>
+</body>
+</html>
+
